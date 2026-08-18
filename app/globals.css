@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@variant dark (&:where(.dark, .dark *));
+
+/* Smooth transitions for theme switching */
+html, body {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Premium Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e4e4e7;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4d4d8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Syntax Highlighting Styles (Highlight.js custom palette) */
+.hljs-comment,
+.hljs-quote {
+  color: #71717a;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-addition {
+  color: #818cf8; /* Violet/Indigo */
+  font-weight: 600;
+}
+
+.hljs-number,
+.hljs-string,
+.hljs-meta,
+.hljs-regexp,
+.hljs-symbol,
+.hljs-template-tag,
+.hljs-template-variable,
+.hljs-variable {
+  color: #34d399; /* Emerald/Teal */
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class {
+  color: #60a5fa; /* Blue */
+}
+
+.hljs-attribute,
+.hljs-attr,
+.hljs-type,
+.hljs-built_in,
+.hljs-bullet,
+.hljs-params,
+.hljs-literal {
+  color: #fb923c; /* Orange */
+}
+
+/* Custom Markdown Rendering Typography (Prose Fallback) */
+.prose {
+  max-width: 68ch;
+  line-height: 1.8;
+}
+
+.prose h2 {
+  font-size: 1.75rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.prose h3 {
+  font-size: 1.4rem;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.prose p {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #3f3f46; /* zinc-700 */
+}
+
+.dark .prose p {
+  color: #d4d4d8; /* zinc-300 */
+}
+
+.prose blockquote {
+  border-left: 4px solid #6366f1; /* Indigo-500 */
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  font-style: italic;
+  color: #4b5563; /* grey-600 */
+}
+
+.dark .prose blockquote {
+  color: #9ca3af; /* grey-400 */
+}
+
+.prose ul {
+  list-style-type: disc;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-left: 1.6rem;
+}
+
+.prose ol {
+  list-style-type: decimal;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-left: 1.6rem;
+}
+
+.prose li {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+  color: #3f3f46;
+}
+
+.dark .prose li {
+  color: #d4d4d8;
+}
+
+.prose strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.dark .prose strong {
+  color: #f9fafb;
+}
+
+.prose a {
+  color: #4f46e5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 500;
+}
+
+.dark .prose a {
+  color: #818cf8;
+}
+
+.prose a:hover {
+  color: #6366f1;
+}
+
+.dark .prose a:hover {
+  color: #a5b4fc;
 }

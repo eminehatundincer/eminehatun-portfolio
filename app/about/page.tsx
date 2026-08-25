@@ -13,7 +13,7 @@ export default function AboutPage() {
       school: 'Süleyman Demirel Üniversitesi',
       degree: 'Bilgisayar Mühendisliği (Lisans)',
       date: '2024 - Devam Ediyor',
-      details: 'Lisans Eğitimi | GANO: 3.48 / 4.00 | Isparta, Türkiye',
+      details: 'Lisans Eğitimi | GANO: 3.44 / 4.00 | Isparta, Türkiye',
     },
     {
       school: 'İstanbul Üniversitesi - AUZEF',
@@ -108,7 +108,7 @@ export default function AboutPage() {
         </div>
         <div className="md:col-span-2 text-zinc-600 dark:text-zinc-300 space-y-4 leading-relaxed">
           <p>
-            Süleyman Demirel Üniversitesi Bilgisayar Mühendisliği 2. sınıf öğrencisiyim. Yapay zeka, veri analizi ve veri odaklı yazılım geliştirme alanlarına ilgi duyuyorum.
+            Süleyman Demirel Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisiyim. Yapay zeka, veri analizi ve veri odaklı yazılım geliştirme alanlarına ilgi duyuyorum.
           </p>
           <p>
             Java, C ve API kullanımı üzerine edindiğim temel bilgileri projelerle pekiştirirken, Python ile makine öğrenmesi alanında kendimi geliştirmeye odaklanıyorum. Analitik düşünme ve problem çözme becerilerimi geliştirmeye önem veriyor, takım çalışmasına yatkın bir şekilde projelerde aktif rol alıyorum. Staj yaparak teorik bilgilerimi gerçek dünya uygulamalarıyla pekiştirmeyi hedefliyorum.

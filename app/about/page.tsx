@@ -25,6 +25,12 @@ export default function AboutPage() {
 
   const experience = [
     {
+      role: 'Yazılım Stajyeri',
+      company: 'T.C. Cumhurbaşkanlığı İletişim Başkanlığı',
+      date: 'Temmuz 2026 - Ağustos 2026',
+      details: 'Kurum bünyesindeki yazılım projelerinde aktif rol alarak web teknolojileri, veri yönetimi ve sistem hata giderme (debugging) süreçlerine katkı sağladım.',
+    },
+    {
       role: 'Stajyer Araştırmacı – TÜBİTAK 2247-C STAR Bursiyeri',
       company: 'İlimera Teknoloji',
       date: 'Mart 2026 - Devam Ediyor',

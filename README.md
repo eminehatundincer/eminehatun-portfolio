@@ -2,7 +2,7 @@
 
 Bu proje, bilgisayar mühendisliği eğitimi, yazılım projeleri, yapay zekâ çalışmaları ve kişisel gelişim süreçlerimi paylaştığım; modern, sade ve kullanıcı dostu bir kişisel blog ve portfolyo platformudur.
 
-🌐 **Canlı Site Linki:** [eminehatundincer.vercel.app](https://eminehatun-portfolio.vercel.app) *(Not: Eğer canlı linkiniz farklıysa lütfen bu kısmı güncelleyin)*
+🌐 **Canlı Site Linki:** [eminehatundincer.vercel.app](https://eminehatun-portfolio.vercel.app) 
 
 ---
 

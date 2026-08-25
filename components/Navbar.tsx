@@ -95,7 +95,7 @@ export default function Navbar() {
                 <Github className="w-5 h-5" />
               </a>
               <a
-                href="https://linkedin.com/in/eminehatundincer"
+                href="https://linkedin.com/in/emine-hatun-din%C3%A7er-841a7922a"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
@@ -152,7 +152,7 @@ export default function Navbar() {
                 <Github className="w-5 h-5" /> GitHub
               </a>
               <a
-                href="https://linkedin.com/in/eminehatundincer"
+                href="https://linkedin.com/in/emine-hatun-din%C3%A7er-841a7922a"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium text-sm"

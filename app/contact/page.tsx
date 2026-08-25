@@ -96,10 +96,10 @@ export default function ContactPage() {
                     E-posta
                   </span>
                   <a
-                    href="mailto:eminehatun.dincer@example.com"
+                    href="mailto:eminehatundincer64@icloud.com"
                     className="text-sm font-semibold hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                   >
-                    eminehatun.dincer@example.com
+                    eminehatundincer64@icloud.com
                   </a>
                 </div>
               </div>
@@ -134,12 +134,12 @@ export default function ContactPage() {
                     LinkedIn
                   </span>
                   <a
-                    href="https://linkedin.com/in/eminehatundincer"
+                    href="https://linkedin.com/in/emine-hatun-din%C3%A7er-841a7922a"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm font-semibold hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                   >
-                    linkedin.com/in/eminehatundincer
+                    linkedin.com/in/emine-hatun-din%C3%A7er-841a7922a
                   </a>
                 </div>
               </div>

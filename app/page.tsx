@@ -76,7 +76,7 @@ export default function HomePage() {
           <div className="md:col-span-2 space-y-6">
             <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed text-base">
               Bilgisayar mühendisliği öğrencisi olarak yazılım tasarımı, veri analizleri ve yapay zekâ uygulamalarına derin bir ilgi duyuyorum. 
-              Sınıfta öğrendiğim teorik altyapıyı, pratik dünyada lojistik optimizasyonları ve bilgisayarlı görü projeleri gibi gerçek hayattan problemlere çözümler üreterek pekiştiriyorum.
+              Sınıfta edindiğim teorik altyapıyı; ödüllü yapay zeka araçları geliştirerek, TÜBİTAK araştırma projelerinde yer alarak ve 2B oyun mekanikleri tasarlayarak pekiştiriyorum.
             </p>
             <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed text-base">
               Sürekli öğrenmeyi ve paylaşmayı kendime ilke edindim. Geliştirdiğim projelerin detaylarını ve teknik öğrenme sürecimi blog sayfam üzerinden paylaşıyorum.

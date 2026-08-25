@@ -1,52 +1,88 @@
 import React from 'react';
-import { Calendar, GraduationCap, Award, Target, Briefcase, Heart, BookOpen } from 'lucide-react';
+import { Calendar, GraduationCap, Award, Target, Briefcase, Heart, BookOpen, Layers } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Hakkımda',
-  description: 'Emine Hatun Dinçer kimdir? Eğitim durumu, teknik yetenekleri, ilgi alanları, sertifikaları ve kariyer hedefleri.',
+  description: 'Emine Hatun Dinçer kimdir? Eğitim durumu, staj ve deneyimleri, teknik yetenekleri, sertifikaları ve ilgi alanları.',
 };
 
 export default function AboutPage() {
   const education = [
     {
-      school: 'Bilgisayar Mühendisliği',
-      degree: 'Lisans Derecesi (Devam Ediyor)',
-      date: '2023 - Present',
-      details: 'Algoritmalar, veri yapıları, veri tabanı yönetim sistemleri, yapay zekaya giriş ve yazılım mühendisliği tasarımı dersleri odaklı eğitim süreci.',
+      school: 'Süleyman Demirel Üniversitesi',
+      degree: 'Bilgisayar Mühendisliği (Lisans)',
+      date: '2024 - Devam Ediyor',
+      details: 'Lisans Eğitimi | GANO: 3.48 / 4.00 | Isparta, Türkiye',
+    },
+    {
+      school: 'İstanbul Üniversitesi - AUZEF',
+      degree: 'Yönetim Bilişim Sistemleri (Lisans - Açıköğretim)',
+      date: '2024 - Devam Ediyor',
+      details: 'Açıköğretim Lisans Eğitimi | İstanbul, Türkiye',
+    },
+  ];
+
+  const experience = [
+    {
+      role: 'Stajyer Araştırmacı – TÜBİTAK 2247-C STAR Bursiyeri',
+      company: 'İlimera Teknoloji',
+      date: 'Mart 2026 - Devam Ediyor',
+      details: 'Frigolive projesi kapsamında, yapay zeka destekli gerçek zamanlı soğuk zincir güvenliği takip ve kayıt sistemi üzerinde araştırma ve geliştirme çalışmaları yürütüyorum.',
+    },
+    {
+      role: 'Yönetim Kurulu Üyesi',
+      company: 'Robotik ve İnovasyon Topluluğu, Süleyman Demirel Üniversitesi',
+      date: 'Ocak 2024 - Devam Ediyor',
+      details: 'Kulübün etkinlik, proje ve organizasyon süreçlerinin planlanması ve yürütülmesinde aktif rol alıyorum.',
     },
   ];
 
   const skillGroups = [
     {
       title: 'Programlama Dilleri',
-      skills: ['Python', 'Java', 'C', 'C#', 'SQL', 'JavaScript', 'TypeScript'],
+      skills: ['Java', 'C', 'C#', 'Python (Veri Analizi & Makine Öğrenmesi)'],
     },
     {
-      title: 'Yapay Zekâ & Bilgisayarlı Görü',
-      skills: ['YOLO (v3/v5/v8)', 'OpenCV', 'PyTorch', 'Machine Learning', 'Data Analysis (Pandas, NumPy)'],
+      title: 'Oyun Geliştirme & Teknolojiler',
+      skills: ['Unity (C# Scripting)', 'Git & GitHub', 'GitHub API', 'API Kullanımı'],
     },
     {
-      title: 'Araçlar & Teknolojiler',
-      skills: ['Git & GitHub', 'Unity', 'VS Code', 'PostgreSQL', 'Docker (Temel)'],
+      title: 'Diller',
+      skills: ['İngilizce (B1 - Orta Seviye)'],
     },
   ];
 
   const certificates = [
     {
-      title: 'Yapay Zekâ ve Veri Bilimi Eğitimi',
-      issuer: 'Teknoloji Akademisi',
+      title: 'Unity ile 2D Platform Oyunu Geliştirme Atölyesi',
+      issuer: 'BTK Akademi (Yüz Yüze Eğitim)',
       date: '2025',
     },
     {
-      title: 'Görüntü İşleme ve Nesne Tespiti Sertifikası',
-      issuer: 'Online Learning Platform',
+      title: 'Java Masterclass: 100+ Proje, 50 Soru, Gerçek Hayat Çözümleri',
+      issuer: 'Udemy',
+      date: '2025',
+    },
+    {
+      title: 'Teknolojide Fırsat Eşitliği Başarı Sertifikası',
+      issuer: 'Yapı Kredi & BAUGO',
       date: '2024',
     },
     {
-      title: 'SQL ve Veri Tabanı Eğitimi',
-      issuer: 'BTK Akademi',
+      title: 'Globally Check Katılım Sınırı Belgesi',
+      issuer: 'TalentCoders TechCamp',
       date: '2024',
+    },
+    {
+      title: 'SolveX AI Hackathon 2026 - Katılım Belgesi',
+      issuer: 'İSUBÜ',
+      date: '2026',
+    },
+    {
+      title: 'KALKAN Projesi - Organizasyon Katkı Sertifikası',
+      issuer: 'Robotik ve İnovasyon Topluluğu',
+      date: '2026',
     },
   ];
 
@@ -58,7 +94,7 @@ export default function AboutPage() {
           Hakkımda
         </h1>
         <p className="text-lg text-zinc-500 dark:text-zinc-400 font-medium max-w-2xl leading-relaxed">
-          Ben Emine Hatun Dinçer. Bilgisayar mühendisliği öğrencisiyim. Öğrenmeyi, kodlamayı ve teknolojik çözümler tasarlamayı seviyorum.
+          Ben Emine Hatun Dinçer. Süleyman Demirel Üniversitesi Bilgisayar Mühendisliği öğrencisiyim. Yapay zekâ, veri analizi ve veri odaklı yazılım geliştirme alanlarıyla ilgileniyorum.
         </p>
         <div className="h-1 w-16 bg-indigo-600 rounded-full" />
       </section>
@@ -72,10 +108,10 @@ export default function AboutPage() {
         </div>
         <div className="md:col-span-2 text-zinc-600 dark:text-zinc-300 space-y-4 leading-relaxed">
           <p>
-            Küçük yaşlardan itibaren teknoloji ve bilgisayarların nasıl çalıştığına dair duyduğum merak, beni bilgisayar mühendisliği okumaya yönlendirdi. Üniversite hayatım boyunca sadece akademik derslerle yetinmeyip, gerçek dünyadaki problemleri çözebilecek projelere odaklandım.
+            Süleyman Demirel Üniversitesi Bilgisayar Mühendisliği 2. sınıf öğrencisiyim. Yapay zeka, veri analizi ve veri odaklı yazılım geliştirme alanlarına ilgi duyuyorum.
           </p>
           <p>
-            Yazılım geliştirme sürecinin yanı sıra, yapay zekâ, makine öğrenmesi, optimizasyon modelleri ve bilgisayarlı görü (image processing) gibi veri odaklı alanlara yoğunlaştım. Bu alanlar, teorik matematik ile yazılım dünyasını birleştirmesi açısından beni her zaman heyecanlandırıyor.
+            Java, C ve API kullanımı üzerine edindiğim temel bilgileri projelerle pekiştirirken, Python ile makine öğrenmesi alanında kendimi geliştirmeye odaklanıyorum. Analitik düşünme ve problem çözme becerilerimi geliştirmeye önem veriyor, takım çalışmasına yatkın bir şekilde projelerde aktif rol alıyorum. Staj yaparak teorik bilgilerimi gerçek dünya uygulamalarıyla pekiştirmeyi hedefliyorum.
           </p>
         </div>
       </section>
@@ -105,11 +141,36 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Technical Skills */}
+      {/* 4. Experience Timeline */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-zinc-100 dark:border-zinc-900/60 pt-10">
         <div className="md:col-span-1">
           <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-            <Briefcase className="w-5 h-5 text-indigo-600" /> Teknik Yetenekler
+            <Briefcase className="w-5 h-5 text-indigo-600" /> Deneyim
+          </h2>
+        </div>
+        <div className="md:col-span-2 space-y-6">
+          {experience.map((exp, idx) => (
+            <div key={idx} className="relative pl-6 border-l-2 border-zinc-200 dark:border-zinc-800 space-y-2">
+              <div className="absolute w-3.5 h-3.5 bg-indigo-600 rounded-full -left-[8px] top-1.5 ring-4 ring-white dark:ring-zinc-950" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h3 className="font-bold text-zinc-900 dark:text-zinc-50">{exp.role}</h3>
+                <span className="inline-flex items-center gap-1 text-xs text-zinc-400 font-medium">
+                  <Calendar className="w-3 h-3" />
+                  {exp.date}
+                </span>
+              </div>
+              <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400">{exp.company}</p>
+              <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">{exp.details}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. Technical Skills */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-zinc-100 dark:border-zinc-900/60 pt-10">
+        <div className="md:col-span-1">
+          <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <Layers className="w-5 h-5 text-indigo-600" /> Yetenekler
           </h2>
         </div>
         <div className="md:col-span-2 space-y-6">
@@ -133,7 +194,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Certificates */}
+      {/* 6. Certificates */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-zinc-100 dark:border-zinc-900/60 pt-10">
         <div className="md:col-span-1">
           <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -158,7 +219,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 6. Career Goals & Interests */}
+      {/* 7. Career Goals & Interests */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-zinc-100 dark:border-zinc-900/60 pt-10">
         <div className="md:col-span-1">
           <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
@@ -171,7 +232,7 @@ export default function AboutPage() {
             <div>
               <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-base mb-1">Gelecek Hedefleri</h3>
               <p>
-                Kısa vadede, lisans eğitimimi tamamlayarak yapay zekâ ve optimizasyon alanlarında pratik projeler geliştiren yetkin bir bilgisayar mühendisi olmak. Uzun vadede ise, endüstriyel problemleri çözebilecek ileri düzey makine öğrenmesi sistemleri tasarlamak ve literatüre katkıda bulunmak.
+                Akademik ve teorik eğitimimi sürdürürken, yapay zekâ, makine öğrenmesi ve veri odaklı yazılım geliştirme alanlarında pratik projeler üreterek kendimi geliştirmeyi sürdürmek. Staj ve araştırma bursları ile gerçek dünya tecrübelerimi artırmak ve mezuniyet sonrası bu alanlarda katma değerli çözümler üreten ekiplerde yer almak.
               </p>
             </div>
           </div>
@@ -180,7 +241,7 @@ export default function AboutPage() {
             <div>
               <h3 className="font-bold text-zinc-900 dark:text-zinc-100 text-base mb-1">Teknik İlgi Alanları</h3>
               <p>
-                Görüntü işleme teknolojileri ile nesne tespiti, otonom araçlar için yön bulma algoritmaları, tedarik zinciri lojistiğinde rotalama ve kapasite optimizasyonları, zaman serisi veri tahminleme yöntemleri.
+                Makine öğrenmesi modelleri, yapay zeka entegreli yazılım araçları, Unity ile 2D platform oyun geliştirme, C# scripting, Java swing tabanlı GUI otomasyonları ve Git/GitHub API entegrasyonları.
               </p>
             </div>
           </div>

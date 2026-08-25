@@ -108,5 +108,5 @@ Yeni bir içerik eklemek oldukça kolaydır:
 
 ## 📬 İletişim
 
-- **LinkedIn:** [Emine Hatun Dinçer](https://linkedin.com/in/eminehatundincer)
+- **LinkedIn:** [Emine Hatun Dinçer](https://linkedin.com/in/emine-hatun-din%C3%A7er-841a7922a)
 - **GitHub:** [@eminehatundincer](https://github.com/eminehatundincer)

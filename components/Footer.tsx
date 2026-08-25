@@ -36,7 +36,7 @@ export default function Footer() {
               <Github className="w-5 h-5" />
             </a>
             <a
-              href="https://linkedin.com/in/eminehatundincer"
+              href="https://linkedin.com/in/emine-hatun-din%C3%A7er-841a7922a"
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-600 dark:hover:border-indigo-400 transition-colors duration-200"
@@ -45,7 +45,7 @@ export default function Footer() {
               <Linkedin className="w-5 h-5" />
             </a>
             <a
-              href="mailto:eminehatun.dincer@example.com"
+              href="mailto:eminehatundincer64@icloud.com"
               className="w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-600 dark:hover:border-indigo-400 transition-colors duration-200"
               title="E-posta Gönder"
             >

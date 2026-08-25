@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Emine Hatun Dinçer - Kişisel Blog & Portfolyo
 
-## Getting Started
+Bu proje, bilgisayar mühendisliği eğitimi, yazılım projeleri, yapay zekâ çalışmaları ve kişisel gelişim süreçlerimi paylaştığım; modern, sade ve kullanıcı dostu bir kişisel blog ve portfolyo platformudur.
 
-First, run the development server:
+🌐 **Canlı Site Linki:** [eminehatundincer.vercel.app](https://eminehatun-portfolio.vercel.app) *(Not: Eğer canlı linkiniz farklıysa lütfen bu kısmı güncelleyin)*
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ✨ Özellikler
+
+- **📱 Tam Duyarlı (Responsive) Tasarım:** Mobil, tablet ve masaüstü cihazlar için optimize edilmiş arayüz.
+- **🌓 Koyu/Açık Tema (Dark/Light Mode):** Kullanıcı tercihine göre değişen ve tarayıcıda saklanan tema desteği (`next-themes`).
+- **✍️ Markdown Tabanlı İçerik Yönetimi:** Blog yazıları ve projelerin Markdown (.md) dosyaları üzerinden kolayca yönetimi.
+- **🔍 SEO Uyumlu:** Arama motorları için optimize edilmiş başlıklar, meta açıklamaları ve semantik HTML yapısı.
+- **💻 Teknik Yazılar & Kod Blokları:** Yazılım ve yapay zekâ yazılarına özel, `highlight.js` ile renklendirilmiş kod blokları.
+- **✉️ İletişim Sayfası:** Ziyaretçilerin doğrudan iletişim kurabileceği ve sosyal medya hesaplarıma (GitHub, LinkedIn) ulaşabileceği alan.
+
+---
+
+## 🛠️ Kullanılan Teknolojiler
+
+- **Çatı (Framework):** [Next.js](https://nextjs.org/) (App Router & TypeScript)
+- **Kütüphane:** [React 19](https://react.dev/)
+- **Stil Yönetimi (CSS):** [Tailwind CSS v4](https://tailwindcss.com/)
+- **İçerik İşleme:** [gray-matter](https://github.com/jonschlinkert/gray-matter) & [marked](https://marked.js.org/)
+- **Kod Renklendirme:** [highlight.js](https://highlightjs.org/)
+- **İkon Tasarımı:** [Lucide React](https://lucide.dev/)
+
+---
+
+## 📂 Proje Yapısı
+
+```text
+├── app/                  # Next.js App Router sayfaları (Hakkımda, Blog, Projeler, İletişim)
+├── components/           # Tekrar kullanılabilir arayüz bileşenleri (Navbar, Footer, Kartlar)
+├── content/              # Markdown formatındaki blog yazıları ve proje detayları
+│   ├── blog/             # Blog yazıları (.md)
+│   └── projects/         # Proje dosyaları (.md)
+├── public/               # Statik varlıklar (Görseller, logolar)
+├── types/                # TypeScript tip tanımlamaları
+└── package.json          # Proje bağımlılıkları ve betikleri
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Başlangıç
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Projeyi yerel bilgisayarınızda çalıştırmak için aşağıdaki adımları takip edebilirsiniz.
 
-## Learn More
+### 📋 Ön Gereksinimler
 
-To learn more about Next.js, take a look at the following resources:
+Bilgisayarınızda **Node.js** (v18+) yüklü olmalıdır.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### ⚙️ Kurulum
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Bu depoyu klonlayın:
+   ```bash
+   git clone https://github.com/eminehatundincer/eminehatun-portfolio.git
+   cd eminehatun-portfolio
+   ```
 
-## Deploy on Vercel
+2. Gerekli bağımlılıkları yükleyin:
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Geliştirme sunucusunu başlatın:
+   ```bash
+   npm run dev
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Tarayıcınızda [http://localhost:3000](http://localhost:3000) adresine giderek projeyi görüntüleyin.
+
+---
+
+## 📝 Yeni Blog Yazısı Veya Proje Ekleme
+
+Yeni bir içerik eklemek oldukça kolaydır:
+
+1. **Blog Yazısı Ekleme:** `content/blog/` klasörü altında `.md` uzantılı yeni bir dosya oluşturun ve şu şablona göre doldurun:
+   ```markdown
+   ---
+   title: "Yazı Başlığı"
+   date: "YYYY-MM-DD"
+   category: "Yazılım"
+   excerpt: "Yazı hakkında kısa bir özet."
+   coverImage: "/images/blog/resim.jpg"
+   readingTime: "5 dk"
+   ---
+   Yazı içeriği buraya gelecek...
+   ```
+
+2. **Proje Ekleme:** `content/projects/` klasörü altında `.md` uzantılı yeni bir dosya oluşturun ve şu şablona göre doldurun:
+   ```markdown
+   ---
+   title: "Proje Adı"
+   status: "Tamamlandı"
+   technologies: ["Next.js", "Tailwind CSS", "TypeScript"]
+   githubUrl: "https://github.com/.../..."
+   demoUrl: "https://..."
+   image: "/images/projects/resim.jpg"
+   featured: true
+   ---
+   Projenin detaylı açıklaması buraya gelecek...
+   ```
+
+---
+
+## 📬 İletişim
+
+- **LinkedIn:** [Emine Hatun Dinçer](https://linkedin.com/in/eminehatundincer)
+- **GitHub:** [@eminehatundincer](https://github.com/eminehatundincer)

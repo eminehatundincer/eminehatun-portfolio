@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Github, Linkedin, Mail } from 'lucide-react';
+import MediumIcon from './icons/MediumIcon';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -43,6 +44,15 @@ export default function Footer() {
               title="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
+            </a>
+            <a
+              href="https://medium.com/@eminehatundincer6464"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-600 dark:hover:border-indigo-400 transition-colors duration-200"
+              title="Medium"
+            >
+              <MediumIcon className="w-5 h-5" />
             </a>
             <a
               href="mailto:eminehatundincer64@icloud.com"

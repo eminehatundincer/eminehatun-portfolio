@@ -1,20 +1,22 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { Menu, X, Sun, Moon, Github, Linkedin } from 'lucide-react';
+import MediumIcon from './icons/MediumIcon';
 
 export default function Navbar() {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -103,6 +105,15 @@ export default function Navbar() {
               >
                 <Linkedin className="w-5 h-5" />
               </a>
+              <a
+                href="https://medium.com/@eminehatundincer6464"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                title="Medium"
+              >
+                <MediumIcon className="w-5 h-5" />
+              </a>
               {themeToggle()}
             </div>
           </div>
@@ -158,6 +169,14 @@ export default function Navbar() {
                 className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium text-sm"
               >
                 <Linkedin className="w-5 h-5" /> LinkedIn
+              </a>
+              <a
+                href="https://medium.com/@eminehatundincer6464"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium text-sm"
+              >
+                <MediumIcon className="w-5 h-5" /> Medium
               </a>
             </div>
           </div>

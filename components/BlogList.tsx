@@ -3,7 +3,8 @@
 import React, { useState, useMemo } from 'react';
 import { BlogPost } from '../types';
 import BlogCard from './BlogCard';
-import { Search, Tag } from 'lucide-react';
+import { Search, Tag, ExternalLink } from 'lucide-react';
+import MediumIcon from './icons/MediumIcon';
 
 interface BlogListProps {
   initialPosts: BlogPost[];
@@ -13,6 +14,7 @@ export default function BlogList({ initialPosts }: BlogListProps) {
   const [selectedCategory, setSelectedCategory] = useState('Tümü');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showOnlyMedium, setShowOnlyMedium] = useState(false);
 
   // Extract all unique categories
   const categories = useMemo(() => {
@@ -23,12 +25,13 @@ export default function BlogList({ initialPosts }: BlogListProps) {
   // Extract top tags (all unique tags)
   const tags = useMemo(() => {
     const allTags = initialPosts.flatMap((post) => post.tags);
-    return Array.from(new Set(allTags)).slice(0, 12); // Limit to top 12 tags
+    return Array.from(new Set(allTags)).slice(0, 14);
   }, [initialPosts]);
 
   // Filter blog posts
   const filteredPosts = useMemo(() => {
     return initialPosts.filter((post) => {
+      const matchesMedium = !showOnlyMedium || Boolean(post.mediumUrl || post.isMedium);
       const matchesCategory =
         selectedCategory === 'Tümü' || post.category === selectedCategory;
       const matchesTag = !selectedTag || post.tags.includes(selectedTag);
@@ -36,9 +39,9 @@ export default function BlogList({ initialPosts }: BlogListProps) {
         post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         post.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         post.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-      return matchesCategory && matchesTag && matchesSearch;
+      return matchesMedium && matchesCategory && matchesTag && matchesSearch;
     });
-  }, [initialPosts, selectedCategory, selectedTag, searchQuery]);
+  }, [initialPosts, showOnlyMedium, selectedCategory, selectedTag, searchQuery]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -46,17 +49,18 @@ export default function BlogList({ initialPosts }: BlogListProps) {
       <div className="lg:col-span-3 space-y-8">
         {/* Search and Category Filter controls */}
         <div className="flex flex-col sm:flex-row items-center gap-4">
-          {/* Category selection */}
-          <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+          {/* Category selection & Medium toggle */}
+          <div className="flex flex-wrap gap-2 w-full sm:w-auto items-center">
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => {
                   setSelectedCategory(category);
-                  setSelectedTag(null); // Reset tag filter on category switch
+                  setSelectedTag(null);
+                  setShowOnlyMedium(false);
                 }}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 ${
-                  selectedCategory === category && !selectedTag
+                  selectedCategory === category && !selectedTag && !showOnlyMedium
                     ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
                     : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/60'
                 }`}
@@ -64,6 +68,24 @@ export default function BlogList({ initialPosts }: BlogListProps) {
                 {category}
               </button>
             ))}
+
+            <button
+              onClick={() => {
+                setShowOnlyMedium(!showOnlyMedium);
+                if (!showOnlyMedium) {
+                  setSelectedCategory('Tümü');
+                  setSelectedTag(null);
+                }
+              }}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 ${
+                showOnlyMedium
+                  ? 'bg-zinc-950 dark:bg-zinc-100 border-zinc-950 dark:border-zinc-100 text-white dark:text-zinc-950 shadow-sm'
+                  : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/60'
+              }`}
+            >
+              <MediumIcon className="w-3.5 h-3.5" />
+              Medium Yazıları
+            </button>
           </div>
         </div>
 
@@ -83,7 +105,7 @@ export default function BlogList({ initialPosts }: BlogListProps) {
         )}
       </div>
 
-      {/* Right Column: Sidebar (Search & Tags cloud) */}
+      {/* Right Column: Sidebar (Search & Tags cloud & Medium Card) */}
       <div className="lg:col-span-1 space-y-6">
         {/* Search */}
         <div className="space-y-2">
@@ -104,6 +126,26 @@ export default function BlogList({ initialPosts }: BlogListProps) {
           </div>
         </div>
 
+        {/* Medium Profile Card */}
+        <div className="p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-gradient-to-br from-zinc-50 to-zinc-100/50 dark:from-zinc-900/40 dark:to-zinc-900/20 space-y-3">
+          <div className="flex items-center gap-2 text-zinc-900 dark:text-zinc-100">
+            <MediumIcon className="w-5 h-5" />
+            <h3 className="font-bold text-sm">Medium&apos;da Takip Edin</h3>
+          </div>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Yapay zekâ güvenliği, derin öğrenme ve modern yazılım mimarileri üzerine güncel yazılarım.
+          </p>
+          <a
+            href="https://medium.com/@eminehatundincer6464"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 text-xs font-semibold hover:opacity-90 transition-opacity shadow-sm"
+          >
+            <span>@eminehatundincer6464</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
+
         {/* Tags Cloud */}
         <div className="space-y-3">
           <span className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block">
@@ -117,10 +159,11 @@ export default function BlogList({ initialPosts }: BlogListProps) {
                   key={tag}
                   onClick={() => {
                     if (isSelected) {
-                      setSelectedTag(null); // Toggle off
+                      setSelectedTag(null);
                     } else {
                       setSelectedTag(tag);
-                      setSelectedCategory('Tümü'); // Reset category to prevent empty results
+                      setSelectedCategory('Tümü');
+                      setShowOnlyMedium(false);
                     }
                   }}
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium border transition-colors duration-200 ${

@@ -8,6 +8,9 @@ export interface BlogPost {
   image: string;
   readingTime: string;
   content: string;
+  mediumUrl?: string;
+  isMedium?: boolean;
+  source?: 'medium' | 'local';
 }
 
 export interface Project {

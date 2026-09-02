@@ -1,10 +1,11 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Code2, Brain, Cpu, Sparkles, BookOpen, Layers } from 'lucide-react';
+import { ArrowRight, Code2, Brain, Cpu, Sparkles, BookOpen, Layers, ExternalLink } from 'lucide-react';
 import { getAllPosts } from '@/lib/blog';
 import { getAllProjects } from '@/lib/projects';
 import BlogCard from '@/components/BlogCard';
 import ProjectCard from '@/components/ProjectCard';
+import MediumIcon from '@/components/icons/MediumIcon';
 
 export default function HomePage() {
   const posts = getAllPosts();
@@ -62,6 +63,16 @@ export default function HomePage() {
               Projelerimi Gör
               <ArrowRight className="w-4 h-4" />
             </Link>
+            <a
+              href="https://medium.com/@eminehatundincer6464"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 text-zinc-900 dark:text-zinc-50 font-semibold px-5 py-3.5 transition-colors"
+            >
+              <MediumIcon className="w-4 h-4" />
+              Medium
+              <ExternalLink className="w-3 h-3 opacity-60" />
+            </a>
           </div>
         </div>
       </section>
@@ -79,7 +90,7 @@ export default function HomePage() {
               Sınıfta edindiğim teorik altyapıyı; ödüllü yapay zeka araçları geliştirerek, TÜBİTAK araştırma projelerinde yer alarak ve 2B oyun mekanikleri tasarlayarak pekiştiriyorum.
             </p>
             <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed text-base">
-              Sürekli öğrenmeyi ve paylaşmayı kendime ilke edindim. Geliştirdiğim projelerin detaylarını ve teknik öğrenme sürecimi blog sayfam üzerinden paylaşıyorum.
+              Sürekli öğrenmeyi ve paylaşmayı kendime ilke edindim. Geliştirdiğim projelerin detaylarını, siber güvenlik analizlerimi ve yapay zeka araştırmalarımı blog ve Medium sayfam üzerinden paylaşıyorum.
             </p>
             <div className="pt-2">
               <Link
@@ -161,19 +172,57 @@ export default function HomePage() {
               <h2 className="text-3xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">Öne Çıkan Yazılar</h2>
               <div className="h-1 w-12 bg-indigo-600 mt-2 rounded-full" />
             </div>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
-            >
-              Tüm Yazıları Gör
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex items-center gap-4">
+              <a
+                href="https://medium.com/@eminehatundincer6464"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+              >
+                <MediumIcon className="w-4 h-4" />
+                Medium
+                <ExternalLink className="w-3 h-3 opacity-60" />
+              </a>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+              >
+                Tüm Yazıları Gör
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {latestPosts.map((post) => (
               <BlogCard key={post.slug} post={post} />
             ))}
+          </div>
+
+          {/* Medium Banner Showcase */}
+          <div className="p-6 sm:p-8 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 bg-gradient-to-r from-zinc-50 via-indigo-50/20 to-zinc-50 dark:from-zinc-900/50 dark:via-indigo-950/20 dark:to-zinc-900/50 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+            <div className="flex items-center gap-4 text-center md:text-left flex-col md:flex-row">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 flex items-center justify-center shrink-0 shadow-md">
+                <MediumIcon className="w-7 h-7 sm:w-8 sm:h-8" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                  Medium Üzerinden Teknik Yazılarımı Takip Edin
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-xl leading-relaxed">
+                  Yapay zekâ modellerinde güvenlik açıklarından üyelik çıkarım saldırılarına ve otonom ajan risklerine kadar teknik araştırmalarımı Medium&apos;da yayınlıyorum.
+                </p>
+              </div>
+            </div>
+            <a
+              href="https://medium.com/@eminehatundincer6464"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-zinc-950 font-semibold px-5 py-3 text-xs sm:text-sm transition-all shadow-sm shrink-0"
+            >
+              <span>Medium&apos;da Oku (@eminehatundincer6464)</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>

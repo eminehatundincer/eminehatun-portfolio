@@ -1,6 +1,7 @@
 import React from 'react';
-import { Calendar, GraduationCap, Award, Target, Briefcase, Heart, BookOpen, Layers } from 'lucide-react';
+import { Calendar, GraduationCap, Award, Target, Briefcase, Heart, BookOpen, Layers, ExternalLink } from 'lucide-react';
 import { Metadata } from 'next';
+import MediumIcon from '@/components/icons/MediumIcon';
 
 export const metadata: Metadata = {
   title: 'Hakkımda',
@@ -118,6 +119,9 @@ export default function AboutPage() {
           </p>
           <p>
             Java, C ve API kullanımı üzerine edindiğim temel bilgileri projelerle pekiştirirken, Python ile makine öğrenmesi alanında kendimi geliştirmeye odaklanıyorum. Analitik düşünme ve problem çözme becerilerimi geliştirmeye önem veriyor, takım çalışmasına yatkın bir şekilde projelerde aktif rol alıyorum. Staj yaparak teorik bilgilerimi gerçek dünya uygulamalarıyla pekiştirmeyi hedefliyorum.
+          </p>
+          <p>
+            Ayrıca yapay zekâ model güvenliği, üyelik çıkarım saldırıları (membership inference attacks) ve otonom AI ajanları üzerine teknik analizlerimi ve araştırmalarımı <a href="https://medium.com/@eminehatundincer6464" target="_blank" rel="noopener noreferrer" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1">Medium hesabım<ExternalLink className="w-3.5 h-3.5" /></a> üzerinden düzenli olarak paylaşıyorum.
           </p>
         </div>
       </section>
@@ -251,6 +255,30 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 8. Medium Yazarlık & Yayınlar */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-zinc-100 dark:border-zinc-900/60 pt-10">
+        <div className="md:col-span-1">
+          <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <MediumIcon className="w-5 h-5 text-indigo-600" /> Teknik Yazarlık
+          </h2>
+        </div>
+        <div className="md:col-span-2 space-y-4">
+          <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed text-sm">
+            Makine öğrenmesi modellerinin gizlilik ve güvenliği, üyelik çıkarım saldırıları (membership inference attacks), otonom AI ajanları ve güncel siber güvenlik gelişmeleri üzerine derinlemesine teknik incelemeler kaleme alıyorum. Tüm makalelerime Medium hesabımdan ulaşabilirsiniz.
+          </p>
+          <a
+            href="https://medium.com/@eminehatundincer6464"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:border-indigo-500 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors shadow-sm"
+          >
+            <MediumIcon className="w-4 h-4" />
+            Medium Profilini Ziyaret Et (@eminehatundincer6464)
+            <ExternalLink className="w-3.5 h-3.5 opacity-60 ml-1" />
+          </a>
         </div>
       </section>
     </div>

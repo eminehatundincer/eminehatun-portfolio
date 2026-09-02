@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Project } from '../types';
 import ProjectCard from './ProjectCard';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 interface ProjectListProps {
   initialProjects: Project[];

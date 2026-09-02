@@ -9,7 +9,7 @@ const blogDirectory = path.join(process.cwd(), 'content/blog');
 
 // Configure marked with a custom renderer that integrates highlight.js for syntax highlighting
 const renderer = new marked.Renderer();
-renderer.code = function (codeOrObj: any, infostring?: string) {
+renderer.code = function (codeOrObj: { text?: string; lang?: string } | string, infostring?: string) {
   let code = '';
   let lang = '';
   
@@ -25,7 +25,7 @@ renderer.code = function (codeOrObj: any, infostring?: string) {
   try {
     const highlighted = hljs.highlight(code, { language }).value;
     return `<pre class="my-6 overflow-x-auto rounded-xl bg-zinc-950 dark:bg-black p-5 text-sm font-mono leading-relaxed text-zinc-100 border border-zinc-800"><code class="hljs language-${language}">${highlighted}</code></pre>`;
-  } catch (e) {
+  } catch {
     return `<pre class="my-6 overflow-x-auto rounded-xl bg-zinc-950 dark:bg-black p-5 text-sm font-mono leading-relaxed text-zinc-100 border border-zinc-800"><code class="hljs">${code}</code></pre>`;
   }
 };
@@ -58,6 +58,9 @@ export function getAllPosts(): BlogPost[] {
         image: data.image || '',
         readingTime: data.readingTime || '5 dk',
         content: content,
+        mediumUrl: data.mediumUrl || undefined,
+        isMedium: Boolean(data.isMedium || data.mediumUrl),
+        source: data.source || (data.mediumUrl ? 'medium' : 'local'),
       } as BlogPost;
     });
 
@@ -85,6 +88,9 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
       image: data.image || '',
       readingTime: data.readingTime || '5 dk',
       content: htmlContent,
+      mediumUrl: data.mediumUrl || undefined,
+      isMedium: Boolean(data.isMedium || data.mediumUrl),
+      source: data.source || (data.mediumUrl ? 'medium' : 'local'),
     } as BlogPost;
   } catch (error) {
     console.error(`Error reading blog post ${slug}:`, error);

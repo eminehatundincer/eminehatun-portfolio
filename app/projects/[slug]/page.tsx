@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProjectBySlug, getAllProjects } from '@/lib/projects';
-import { Github, ExternalLink, ArrowLeft, Code2, ShieldAlert, Cpu } from 'lucide-react';
+import { Github, ExternalLink, ArrowLeft, ShieldAlert, Cpu } from 'lucide-react';
 import { Metadata } from 'next';
 
 interface PageProps {

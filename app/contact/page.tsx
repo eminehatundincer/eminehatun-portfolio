@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Mail, Github, Linkedin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import MediumIcon from '@/components/icons/MediumIcon';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -140,6 +141,26 @@ export default function ContactPage() {
                     className="text-sm font-semibold hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                   >
                     linkedin.com/in/emine-hatun-din%C3%A7er-841a7922a
+                  </a>
+                </div>
+              </div>
+
+              {/* Medium */}
+              <div className="flex items-center gap-3.5 text-zinc-600 dark:text-zinc-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+                  <MediumIcon className="w-5 h-5 text-indigo-600" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-wider block">
+                    Medium
+                  </span>
+                  <a
+                    href="https://medium.com/@eminehatundincer6464"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-semibold hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  >
+                    medium.com/@eminehatundincer6464
                   </a>
                 </div>
               </div>
